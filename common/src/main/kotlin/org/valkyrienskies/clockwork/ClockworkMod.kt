@@ -27,6 +27,8 @@ import org.valkyrienskies.clockwork.content.contraptions.flap.dual_link.DualLink
 import org.valkyrienskies.clockwork.content.events.CollisionSoundEffectHandler
 import org.valkyrienskies.clockwork.content.forces.*
 import org.valkyrienskies.clockwork.content.forces.contraption.BearingController
+import org.valkyrienskies.clockwork.content.kinetics.smart_shaft.dual_link.ShaftDualLinkBehaviour
+import org.valkyrienskies.clockwork.content.kinetics.smart_shaft.dual_link.ShaftDualLinkHandler
 import org.valkyrienskies.clockwork.content.physicalities.gyro.GyroShipControl
 import org.valkyrienskies.clockwork.integration.cc.GenericPeripheralsCommon
 import org.valkyrienskies.clockwork.util.ClockworkUtils
@@ -160,6 +162,10 @@ object ClockworkMod {
 
         InteractionEvent.RIGHT_CLICK_BLOCK.register(InteractionEvent.RightClickBlock { player, hand, pos, face ->
             DualLinkHandler.handler(player, hand, pos, face)
+        })
+
+        InteractionEvent.RIGHT_CLICK_BLOCK.register(InteractionEvent.RightClickBlock { player, hand, pos, face ->
+            ShaftDualLinkHandler.handler(player, hand, pos, face)
         })
 
         vsApi.collisionStartEvent.on(CollisionSoundEffectHandler::onCollide)

@@ -56,6 +56,7 @@ import org.valkyrienskies.clockwork.content.curiosities.solver.SolverBlock
 import org.valkyrienskies.clockwork.content.kinetics.casing.ExtendedEncasedShaftBlock
 import org.valkyrienskies.clockwork.content.kinetics.resistor.RedstoneResistorBlock
 import org.valkyrienskies.clockwork.content.kinetics.sequenced_seat.SequencedSeatBlock
+import org.valkyrienskies.clockwork.content.kinetics.smart_shaft.SmartShaftBlock
 import org.valkyrienskies.clockwork.content.kinetics.universal_shaft.UniversalShaftBlock
 import org.valkyrienskies.clockwork.content.logistics.gas.backtank.GasBacktankBlock
 import org.valkyrienskies.clockwork.content.logistics.gas.duct.DuctBlock
@@ -211,6 +212,23 @@ object ClockworkBlocks {
     val SMART_FLAP_BEARING: BlockEntry<SmartFlapBearingBlock> =
         REGISTRATE.block<SmartFlapBearingBlock>("smart_flap_bearing") { properties: BlockBehaviour.Properties? ->
             SmartFlapBearingBlock(properties)
+        }
+            .transform(axeOrPickaxe())
+            //.transform(flapbearing())
+            .transform(ClockworkStress.setImpact(4.0))
+            .transform(displaySource(ClockworkDisplaySources.FLAP_BEARING))
+            .addLayer { Supplier { RenderType.cutout() } }
+            .properties { it.noOcclusion() }
+            .tag(AllTags.AllBlockTags.SAFE_NBT.tag)
+            .item()
+            .tab(ClockworkMod.PHYSICAL_CREATIVE_TABINFO)
+            .build()
+            .register()
+
+    @JvmField
+    val SMART_SHAFT: BlockEntry<SmartShaftBlock> =
+        REGISTRATE.block<SmartShaftBlock>("smart_shaft") { properties: BlockBehaviour.Properties? ->
+            SmartShaftBlock(properties)
         }
             .transform(axeOrPickaxe())
             //.transform(flapbearing())

@@ -8,6 +8,7 @@ import com.simibubi.create.content.kinetics.base.KineticBlockEntity
 import com.simibubi.create.content.kinetics.base.ShaftRenderer
 import com.simibubi.create.content.kinetics.base.ShaftVisual
 import com.simibubi.create.content.kinetics.base.SingleAxisRotatingVisual
+import com.simibubi.create.content.kinetics.transmission.SplitShaftVisual
 import com.tterrag.registrate.util.entry.BlockEntityEntry
 import com.tterrag.registrate.util.nullness.NonNullFunction
 import dev.engine_room.flywheel.lib.model.Models
@@ -47,6 +48,9 @@ import org.valkyrienskies.clockwork.content.kinetics.resistor.RedstoneResistorBl
 import org.valkyrienskies.clockwork.content.kinetics.resistor.RedstoneResistorRenderer
 import org.valkyrienskies.clockwork.content.kinetics.sequenced_seat.SequencedSeatBlockEntity
 import org.valkyrienskies.clockwork.content.kinetics.sequenced_seat.SequencedSeatRenderer
+import org.valkyrienskies.clockwork.content.kinetics.smart_shaft.SmartShaftBlockEntity
+import org.valkyrienskies.clockwork.content.kinetics.smart_shaft.SmartShaftRenderer
+import org.valkyrienskies.clockwork.content.kinetics.smart_shaft.SmartShaftVisual
 import org.valkyrienskies.clockwork.content.kinetics.universal_shaft.UniversalShaftBlockEntity
 import org.valkyrienskies.clockwork.content.kinetics.universal_shaft.UniversalShaftRenderer
 import org.valkyrienskies.clockwork.content.logistics.gas.backtank.GasBacktankBlockEntity
@@ -272,6 +276,31 @@ object ClockworkBlockEntities {
         .renderer {
             NonNullFunction { context: BlockEntityRendererProvider.Context? ->
                 FlapBearingRenderer(
+                    context!!
+                )
+            }
+        }
+        .register()
+
+    @JvmField
+    val SMART_SHAFT: BlockEntityEntry<SmartShaftBlockEntity> = (ClockworkMod.REGISTRATE
+        .blockEntity<SmartShaftBlockEntity>(
+            "smart_shaft"
+        ) { type: BlockEntityType<SmartShaftBlockEntity?>?, pos: BlockPos?, state: BlockState? ->
+            SmartShaftBlockEntity(
+                type,
+                pos!!, state!!
+            )
+        } as ClockworkBlockEntityBuilder)
+        .clockworkVisual {
+            ClockworkSimpleBlockEntityVisualFactory { ctx, blockEntity, partialTick ->
+                SmartShaftVisual(ctx, blockEntity, partialTick)
+            }
+        }
+        .validBlocks(ClockworkBlocks.SMART_SHAFT)
+        .renderer {
+            NonNullFunction { context: BlockEntityRendererProvider.Context? ->
+                SmartShaftRenderer(
                     context!!
                 )
             }

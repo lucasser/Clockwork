@@ -7,6 +7,7 @@
     "vs_clockwork:phys_bearing",
     "vs_clockwork:andesite_flap_bearing",
     "vs_clockwork:smart_flap_bearing",
+    "vs_clockwork:smart_shaft",
     "vs_clockwork:alt_meter",
     "vs_clockwork:distance_sensor",
     "vs_clockwork:gyroscopic_sensor",

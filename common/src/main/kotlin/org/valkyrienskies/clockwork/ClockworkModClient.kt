@@ -30,6 +30,7 @@ import org.valkyrienskies.clockwork.content.curiosities.IArcConnector
 import org.valkyrienskies.clockwork.content.curiosities.aeronaut.AeronautGogglesState
 import org.valkyrienskies.clockwork.content.curiosities.aeronaut.IAeronautEquipment.Companion.wearingAeronautInSlot
 import org.valkyrienskies.clockwork.content.curiosities.meteor.MeteorRenderer
+import org.valkyrienskies.clockwork.content.kinetics.smart_shaft.dual_link.ShaftDualLinkRenderer
 import org.valkyrienskies.clockwork.content.logistics.solid.delivery.frequency_slot.FrequencySlotGlobals
 import org.valkyrienskies.clockwork.mixinduck.MixinPlayerDuck
 import org.valkyrienskies.clockwork.util.arc.LightningManager
@@ -102,6 +103,7 @@ object ClockworkModClient {
 
         ClientTickEvent.CLIENT_POST.register(ClientTickEvent.Client {
             DualLinkRenderer.tick()
+            ShaftDualLinkRenderer.tick()
             ClockworkSoundScapes.tick()
             SecondScrollValueRenderer.tickSecond()
             ClockworkModClient.tickDebugLightningNodes(it)
